@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" fill="none">
+  <rect width="480" height="480" rx="48" fill="#0B0E17" />
+  <rect x="8" y="8" width="464" height="464" rx="42" stroke="url(#borderGrad)" stroke-width="2" stroke-opacity="0.45" />
+  <circle cx="380" cy="100" r="110" fill="url(#purpleGlow)" opacity="0.35" />
+  <circle cx="110" cy="390" r="130" fill="url(#greenGlow)" opacity="0.28" />
+  <g stroke="#22FF88" stroke-opacity="0.14" stroke-width="1">
+    <path d="M60 120H420M60 200H420M60 280H420M60 360H420" />
+    <path d="M120 60V420M240 60V420M360 60V420" />
+  </g>
+  <circle cx="240" cy="184" r="66" fill="#131926" stroke="#22FF88" stroke-opacity="0.45" stroke-width="2" />
+  <path
+    d="M132 372C132 313.458 179.458 266 238 266H242C300.542 266 348 313.458 348 372V392H132V372Z"
+    fill="#131926"
+    stroke="#8B5CF6"
+    stroke-opacity="0.5"
+    stroke-width="2"
+  />
+  <text
+    x="240"
+    y="198"
+    text-anchor="middle"
+    fill="#E2E8F0"
+    font-family="Space Grotesk, Inter, sans-serif"
+    font-size="42"
+    font-weight="700"
+    letter-spacing="2"
+  >
+    AK
+  </text>
+  <rect x="122" y="408" width="236" height="32" rx="16" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.35" />
+  <text
+    x="240"
+    y="429"
+    text-anchor="middle"
+    fill="#94A3B8"
+    font-family="JetBrains Mono, monospace"
+    font-size="12"
+  >
+    Replace with your headshot
+  </text>
+  <defs>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="480" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22FF88" />
+      <stop offset="0.5" stop-color="#38BDF8" />
+      <stop offset="1" stop-color="#8B5CF6" />
+    </linearGradient>
+    <radialGradient id="purpleGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(380 100) rotate(90) scale(110)">
+      <stop stop-color="#8B5CF6" />
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="greenGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 390) rotate(90) scale(130)">
+      <stop stop-color="#22FF88" />
+      <stop offset="1" stop-color="#22FF88" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+</svg>
