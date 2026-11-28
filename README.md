@@ -1,4 +1,4 @@
-# Adarsh Kumar — Next-Gen Developer & AI Engineer Portfolio
+# Varun Gaba — Next-Gen Developer & AI Engineer Portfolio
 
 A modular, dark-first, high-performance portfolio built with **React**, **TypeScript**, **Vite**, **Tailwind CSS**, **React Router**, **React Hook Form**, and **Zod**.
 
