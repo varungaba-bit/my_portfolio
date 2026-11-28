@@ -2,6 +2,7 @@ import { ArrowLeft, CheckCircle2, ExternalLink, Github, Layers } from 'lucide-re
 import { Link } from 'react-router-dom';
 import type { Project } from '@/types/project';
 import { Button } from '@/components/common/Button';
+import { isSafeUrl } from '@/lib/utils';
 
 interface ProjectDetailsViewProps {
   project: Project;
@@ -38,14 +39,14 @@ export function ProjectDetailsView({ project }: ProjectDetailsViewProps) {
         </p>
 
         <div className="flex flex-wrap gap-3 pt-1">
-          {project.githubUrl && (
+          {isSafeUrl(project.githubUrl) && (
             <Button href={project.githubUrl} target="_blank" rel="noopener noreferrer" variant="primary">
               <Github className="h-4 w-4" aria-hidden="true" />
               <span>View on GitHub</span>
             </Button>
           )}
-          {project.liveDemoUrl ? (
-            <Button href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" variant="secondary">
+          {isSafeUrl(project.liveDemoUrl) ? (
+            <Button href={project.liveDemoUrl!} target="_blank" rel="noopener noreferrer" variant="secondary">
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
               <span>Open Live Demo</span>
             </Button>

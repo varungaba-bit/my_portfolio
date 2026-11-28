@@ -1,6 +1,7 @@
 import { ArrowUpRight, ExternalLink, Github, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Project } from '@/types/project';
+import { isSafeUrl } from '@/lib/utils';
 
 interface ProjectCardProps {
   project: Project;
@@ -65,7 +66,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               Case Study →
             </Link>
             <div className="flex items-center gap-3">
-              {project.githubUrl && (
+              {isSafeUrl(project.githubUrl) && (
                 <a
                   href={project.githubUrl}
                   target="_blank"
@@ -77,7 +78,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                   <span>Code</span>
                 </a>
               )}
-              {project.liveDemoUrl && (
+              {isSafeUrl(project.liveDemoUrl) && (
                 <a
                   href={project.liveDemoUrl}
                   target="_blank"

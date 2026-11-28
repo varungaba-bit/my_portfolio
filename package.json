@@ -6,7 +6,7 @@
   "description": "Next-gen developer & AI engineer portfolio for Adarsh Kumar",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
     "typecheck": "tsc --noEmit",
     "server:dev": "tsx watch server/index.ts",
@@ -22,6 +22,7 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
+    "@types/node": "^22.10.2",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.12",
     "@vitejs/plugin-react": "^4.3.4",

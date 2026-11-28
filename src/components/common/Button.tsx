@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { cn } from '@/lib/utils';
+import { cn, isSafeUrl } from '@/lib/utils';
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'outline';
 type ButtonSize = 'sm' | 'md' | 'lg';
@@ -69,12 +69,18 @@ export function Button(props: ButtonProps) {
   }
 
   if ('href' in props && props.href) {
+    const safeHref = isSafeUrl(props.href) ? props.href : '#';
+    const resolvedRel =
+      props.target === '_blank'
+        ? props.rel || 'noopener noreferrer'
+        : props.rel;
+
     return (
       <a
-        href={props.href}
+        href={safeHref}
         download={props.download}
         target={props.target}
-        rel={props.rel}
+        rel={resolvedRel}
         onClick={props.onClick}
         className={classes}
       >

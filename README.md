@@ -82,8 +82,27 @@ To enable live backend form submissions:
 
 ---
 
-## Deployment (Replit / Vercel / Netlify / Static Hosts)
+## Deployment (Vercel / Replit / Static Hosts)
+
+### Vercel (Recommended — Automatic GitHub CI/CD)
+This repository includes a production-ready [vercel.json](./vercel.json) with Vite build settings, React Router SPA rewrites, immutable asset caching, and strict HTTP security headers (see [SECURITY.md](./SECURITY.md)).
+
+1. Push your latest commits to GitHub (`varungaba-bit/my_portfolio`).
+2. Sign in to [vercel.com](https://vercel.com) with your GitHub account and click **Add New → Project**.
+3. Import `varungaba-bit/my_portfolio`:
+   - **Framework Preset**: `Vite` (auto-detected from `vercel.json`)
+   - **Install Command**: `npm install`
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+4. *(Optional)* Add environment variables under **Project Settings → Environment Variables** (`VITE_SITE_URL`, `VITE_CONTACT_API_URL`).
+5. Click **Deploy**. Every future push to `main` automatically rebuilds and publishes to Vercel.
+
+Or deploy from a terminal with Node.js + Vercel CLI installed:
+```bash
+npm install -g vercel
+vercel login
+vercel --prod
+```
 
 - **Replit**: `vite.config.ts` binds to `0.0.0.0` on ports `5173` (dev) and `4173` (preview). Run `npm install && npm run build` and serve `dist/` or run `npm run preview`.
-- **Static Hosting (Vercel / Netlify / Cloudflare Pages)**: Build command `npm run build`, output directory `dist`. Configure SPA fallback rewrites to `index.html` for React Router routes.
-- Update `VITE_SITE_URL`, `public/robots.txt`, and `public/sitemap.xml` with your production domain before deploying.
+- Update `VITE_SITE_URL`, `public/robots.txt`, and `public/sitemap.xml` with your live Vercel domain after deploying.

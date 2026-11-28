@@ -1,7 +1,7 @@
 import { Code2, Github, Globe, Linkedin, Mail } from 'lucide-react';
 import { socialLinks } from '@/data/socialLinks';
 import type { SocialLink } from '@/types/profile';
-import { cn } from '@/lib/utils';
+import { cn, isSafeUrl } from '@/lib/utils';
 
 const iconMap: Record<SocialLink['icon'], typeof Github> = {
   github: Github,
@@ -19,7 +19,9 @@ interface SocialLinksProps {
 export function SocialLinks({ showLabels = false, className }: SocialLinksProps) {
   return (
     <div className={cn('flex flex-wrap items-center gap-2.5', className)}>
-      {socialLinks.map((item) => {
+      {socialLinks
+        .filter((item) => isSafeUrl(item.href))
+        .map((item) => {
         const Icon = iconMap[item.icon];
         const isExternal = item.href.startsWith('http');
 

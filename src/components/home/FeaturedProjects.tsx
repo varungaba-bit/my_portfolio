@@ -10,6 +10,7 @@ export function FeaturedProjects() {
   return (
     <section aria-labelledby="featured-projects-heading" className="py-10 sm:py-14">
       <SectionHeading
+        headingId="featured-projects-heading"
         eyebrow="Selected Work"
         title="Featured Projects"
         description="Editable project templates ready to showcase your AI, Python, cloud, and cybersecurity builds."
@@ -21,7 +22,7 @@ export function FeaturedProjects() {
         }
       />
 
-      <div id="featured-projects-heading" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {featured.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}

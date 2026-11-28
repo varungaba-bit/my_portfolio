@@ -3,7 +3,7 @@ import { Award, Calendar, ExternalLink } from 'lucide-react';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { SeoHead } from '@/components/common/SeoHead';
 import { achievementsData } from '@/data/achievements';
-import { cn } from '@/lib/utils';
+import { cn, isSafeUrl } from '@/lib/utils';
 
 const achievementFilters = [
   'All',
@@ -111,7 +111,7 @@ export default function Achievements() {
                     ))}
                   </div>
 
-                  {item.verificationUrl ? (
+                  {isSafeUrl(item.verificationUrl) ? (
                     <a
                       href={item.verificationUrl}
                       target="_blank"

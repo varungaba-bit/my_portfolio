@@ -1,5 +1,6 @@
 import { Award, Briefcase, Calendar, ExternalLink, MapPin } from 'lucide-react';
 import type { ExperienceItem } from '@/types/experience';
+import { isSafeUrl } from '@/lib/utils';
 
 interface ExperienceTimelineProps {
   items: ExperienceItem[];
@@ -86,7 +87,7 @@ export function ExperienceTimeline({ items }: ExperienceTimelineProps) {
               ))}
             </div>
 
-            {item.certificateUrl ? (
+            {isSafeUrl(item.certificateUrl) ? (
               <a
                 href={item.certificateUrl}
                 target="_blank"

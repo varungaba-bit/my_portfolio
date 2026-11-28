@@ -60,7 +60,7 @@ export function Hero() {
           {profileData.availability.show && (
             <div className="inline-flex items-center gap-2.5 rounded-full glass-panel px-3.5 py-1.5 text-xs font-mono text-[var(--text-secondary)]">
               <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent-green)]" />
               </span>
               <span>{profileData.availability.label}</span>

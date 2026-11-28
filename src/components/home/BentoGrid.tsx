@@ -12,12 +12,13 @@ export function BentoGrid() {
   return (
     <section aria-labelledby="bento-heading" className="py-10 sm:py-14">
       <SectionHeading
+        headingId="bento-heading"
         eyebrow="Overview Matrix"
         title="Engineering Snapshot"
         description="A structured view across my background, core technical domains, academic journey, and current focus."
       />
 
-      <div id="bento-heading" className="grid grid-cols-1 md:grid-cols-6 gap-4 sm:gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-6 gap-4 sm:gap-5">
         {/* About Me */}
         <Link
           to="/about"

@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, CheckCircle2, Info, Mail, Send } from 'lucide-react';
 import { profileData } from '@/data/profile';
 import { CONTACT_API_URL } from '@/lib/constants';
-import { formatMailtoUrl, sanitizeText } from '@/lib/utils';
+import { formatMailtoUrl, isSafeApiEndpoint, sanitizeText } from '@/lib/utils';
 import { contactFormSchema, type ContactFormValues } from '@/lib/validation';
 import { Button } from '@/components/common/Button';
 
@@ -51,8 +51,8 @@ export function ContactForm() {
       website: values.website ?? '',
     };
 
-    // Never pretend to succeed unless a real backend or email endpoint is configured
-    if (!CONTACT_API_URL) {
+    // Never pretend to succeed unless a real, safe backend or email endpoint is configured
+    if (!isSafeApiEndpoint(CONTACT_API_URL)) {
       const mailtoHref = formatMailtoUrl(
         profileData.email,
         `[Portfolio] ${cleanPayload.subject}`,

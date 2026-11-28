@@ -8,6 +8,7 @@ interface SectionHeadingProps {
   align?: 'left' | 'center';
   action?: ReactNode;
   className?: string;
+  headingId?: string;
 }
 
 export function SectionHeading({
@@ -17,6 +18,7 @@ export function SectionHeading({
   align = 'left',
   action,
   className,
+  headingId,
 }: SectionHeadingProps) {
   return (
     <div
@@ -33,7 +35,7 @@ export function SectionHeading({
             {eyebrow}
           </p>
         )}
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[var(--text-primary)]">
+        <h2 id={headingId} className="text-2xl sm:text-3xl md:text-4xl font-bold text-[var(--text-primary)]">
           {title}
         </h2>
         {description && (
